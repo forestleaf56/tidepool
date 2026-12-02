@@ -12,6 +12,24 @@ leaderboards, friends and challenges.
 
 
 ────────────────────────────────────────────────────────
+PERSONALISATION AND PROGRESS
+────────────────────────────────────────────────────────
+The home screen groups the twenty puzzles into Logic, Paths, Moves and
+Arcade, with a search box and a "Continue" row of what you last played.
+Each tile shows how far you are through its fifty levels.
+
+The You tab tracks more than before: a daily streak (clear the day's exact
+board on consecutive days to keep it alive), eighteen achievements that
+unlock from your own play, and per-puzzle progress bars.
+
+Appearance is yours to set, under the You tab. There is a light theme as
+well as the default dark one, and four accent colours. The puzzle board
+itself stays on the deep high-contrast palette in both themes, so play
+reads the same whichever you pick. All of it is stored on the device and
+needs no account. Everything honours the system "reduce motion" setting.
+
+
+────────────────────────────────────────────────────────
 STEP 1 — PUT THE CODE ON GITHUB
 ────────────────────────────────────────────────────────
 1. Go to github.com and create a new empty repository. Call it "tidepool".

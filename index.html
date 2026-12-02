@@ -418,6 +418,83 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   border-top-color:var(--kelp);animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.building span{animation:none;border-top-color:var(--line)}}
+
+/* ══ themes ══════════════════════════════════ */
+html[data-theme="light"]{
+  --abyss:#EDF1EF; --stone:#FFFFFF; --stone-2:#E9EEEB; --line:#D3DBD6;
+  --foam:#16242C; --mute:#5E6F78; --sand:#8A7338;
+}
+html[data-theme="light"] body{
+  background:radial-gradient(120% 60% at 50% -10%,#FFFFFF 0%,transparent 60%),var(--abyss);
+}
+html[data-theme="light"] .bar{background:#E1E7E3}
+html[data-theme="light"] .daily{background:linear-gradient(135deg,#E6EEE9,#F4F7F5)}
+html[data-theme="light"] .daily.big{background:linear-gradient(135deg,#DFEAE4,#F4F7F5)}
+html[data-theme="light"] .depth{background:linear-gradient(#F3F6F4,#E8EEEA)}
+html[data-theme="light"] .band{border-bottom-color:#E2E7E3}
+html[data-theme="light"] #tabs{background:rgba(255,255,255,.9)}
+html[data-theme="light"] .sheet{background:rgba(18,28,34,.42)}
+html[data-theme="light"] .toast{background:#fff}
+/* the play surface keeps the deep tidepool palette in both themes */
+html[data-theme="light"] #board{
+  --stone:#1A2731; --stone-2:#22323E; --line:#2E4150; --foam:#E8F1EE; --mute:#8AA0AC; --sand:#C9B899;
+  background:#0E151B;border-radius:14px;padding:12px 10px;
+}
+
+/* ══ home v2 ═════════════════════════════════ */
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.hero .sub{color:var(--mute);margin:7px 0 0;font-size:13.5px}
+.chips{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid var(--line);
+  border-radius:999px;font-size:12px;background:var(--stone);color:var(--mute)}
+.chip b{font-family:'Space Mono',monospace;color:var(--sand);font-size:13px}
+.search{position:relative;margin:0 0 16px}
+.search input{width:100%;height:46px;background:var(--stone);border:1px solid var(--line);
+  border-radius:12px;padding:0 14px 0 38px;color:var(--foam);font-size:15px}
+.search input:focus{border-color:var(--kelp);outline:none}
+.search .mag{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--mute);
+  font-size:18px;pointer-events:none}
+.cathead{display:flex;align-items:center;gap:10px;margin:22px 2px 11px}
+.cathead .cn{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute)}
+.cathead .cl{flex:1;height:1px;background:var(--line)}
+.cathead .cc{font-family:'Space Mono',monospace;font-size:10.5px;color:var(--mute)}
+.tile .pips{display:flex;gap:3px}
+.tile .pips i{width:5px;height:5px;border-radius:50%;background:var(--line)}
+.tile .pips i.on{background:var(--kelp)}
+.cont{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.cont::-webkit-scrollbar{display:none}
+.cont .rc{flex:0 0 134px;border:1px solid var(--line);border-radius:12px;background:var(--stone);
+  padding:12px;text-align:left}
+.cont .rc .rn{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:14.5px}
+.cont .rc .rm{font-family:'Space Mono',monospace;font-size:10px;color:var(--mute);margin-top:4px}
+.cont .rc .rg{margin-top:9px;font-family:'Space Mono',monospace;font-size:11px;color:var(--kelp)}
+
+/* ══ appearance controls ═════════════════════ */
+.sect{margin:24px 0 8px}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{flex:1;height:44px;font-size:13.5px;color:var(--mute);background:var(--stone)}
+.seg button.on{background:var(--kelp);color:#08110D;font-weight:600}
+.swatches{display:flex;gap:11px;margin-top:11px}
+.swatch{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);position:relative}
+.swatch.on{border-color:var(--foam)}
+.swatch.on:after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;
+  color:#08110D;font-size:16px;font-weight:700}
+
+/* ══ achievements ════════════════════════════ */
+.achcount{font-family:'Space Mono',monospace;font-size:11px;color:var(--sand);
+  text-transform:none;letter-spacing:0}
+.ach-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.ach{border:1px solid var(--line);border-radius:12px;background:var(--stone);padding:12px;
+  display:flex;gap:10px;align-items:flex-start}
+.ach .ic{width:34px;height:34px;border-radius:9px;background:var(--stone-2);display:grid;
+  place-items:center;font-size:18px;flex:none}
+.ach .an{font-weight:600;font-size:13px;line-height:1.2}
+.ach .ad{font-size:11px;color:var(--mute);margin-top:3px;line-height:1.3}
+.ach .prog{font-family:'Space Mono',monospace;font-size:10px;color:var(--sand);margin-top:5px}
+.ach.locked{opacity:.52}
+.ach.locked .ic{filter:grayscale(1)}
+.ach.got{border-color:var(--kelp)}
 </style>
 </head>
 <body>
@@ -523,6 +600,106 @@ const Progress = {
     return 50;
   }
 };
+
+/* ---------- appearance ---------------------------------------- */
+const ACCENTS = { kelp:'#3FB98A', aqua:'#46B4D8', coral:'#F2657F', amber:'#E6B24A' };
+const Theme = {
+  mode:   localStorage.getItem('tp.theme')  || 'dark',
+  accent: localStorage.getItem('tp.accent') || 'kelp',
+  apply(){
+    const root = document.documentElement;
+    root.dataset.theme = this.mode === 'light' ? 'light' : 'dark';
+    root.style.setProperty('--kelp', ACCENTS[this.accent] || ACCENTS.kelp);
+    const m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', this.mode === 'light' ? '#EDF1EF' : '#0E151B');
+  },
+  setMode(mode){ this.mode = mode; localStorage.setItem('tp.theme', mode); this.apply(); },
+  setAccent(a){ this.accent = a; localStorage.setItem('tp.accent', a); this.apply(); }
+};
+Theme.apply();
+
+/* ---------- recently played ----------------------------------- */
+const Recent = {
+  key:'tp.recent',
+  list(){ try{ return JSON.parse(localStorage.getItem(this.key)) || []; }catch(e){ return []; } },
+  push(id){
+    let l = this.list().filter(x => x !== id);
+    l.unshift(id);
+    try{ localStorage.setItem(this.key, JSON.stringify(l.slice(0, 8))); }catch(e){}
+  }
+};
+
+/* ---------- daily streak -------------------------------------- */
+function daysBetween(a, b){
+  return Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86400000);
+}
+const Streak = {
+  key:'tp.streak',
+  load(){ try{ return JSON.parse(localStorage.getItem(this.key)) || { last:null, count:0, best:0 }; }
+          catch(e){ return { last:null, count:0, best:0 }; } },
+  save(s){ try{ localStorage.setItem(this.key, JSON.stringify(s)); }catch(e){} },
+  best(){ return this.load().best || 0; },
+  current(){
+    const s = this.load();
+    if (!s.last) return 0;
+    const gap = daysBetween(s.last, todayStr());
+    return (gap === 0 || gap === 1) ? s.count : 0;   // today or yesterday keeps it alive
+  },
+  mark(dateStr){
+    const s = this.load();
+    if (s.last === dateStr) return s.count;
+    const gap = s.last ? daysBetween(s.last, dateStr) : 999;
+    s.count = gap === 1 ? (s.count + 1) : 1;
+    s.last  = dateStr;
+    s.best  = Math.max(s.best || 0, s.count);
+    this.save(s);
+    return s.count;
+  }
+};
+
+/* ---------- achievements -------------------------------------- */
+const ACHIEVEMENTS = [
+  { id:'first',      ic:'🌊', name:'First Steps',   desc:'Clear your first level',       goal:1,    val:s=>s.cleared },
+  { id:'ten',        ic:'💧', name:'Getting Wet',   desc:'Clear 10 levels',              goal:10,   val:s=>s.cleared },
+  { id:'fifty',      ic:'🐠', name:'Waist Deep',    desc:'Clear 50 levels',              goal:50,   val:s=>s.cleared },
+  { id:'onefifty',   ic:'🐙', name:'Submerged',     desc:'Clear 150 levels',             goal:150,  val:s=>s.cleared },
+  { id:'fivehundred',ic:'🦑', name:'Deep Diver',    desc:'Clear 500 levels',             goal:500,  val:s=>s.cleared },
+  { id:'thousand',   ic:'🏆', name:'The Abyss',     desc:'Clear all 1000 levels',        goal:1000, val:s=>s.cleared },
+  { id:'star1',      ic:'⭐', name:'First Star',    desc:'Earn your first star',         goal:1,    val:s=>s.stars },
+  { id:'star100',    ic:'✨', name:'Constellation', desc:'Earn 100 stars',               goal:100,  val:s=>s.stars },
+  { id:'star500',    ic:'🌟', name:'Stargazer',     desc:'Earn 500 stars',               goal:500,  val:s=>s.stars },
+  { id:'perfect1',   ic:'🎯', name:'Perfectionist', desc:'Three-star a level',           goal:1,    val:s=>s.threeStars },
+  { id:'perfect10',  ic:'🎖️', name:'Flawless Ten',  desc:'Three-star 10 levels',         goal:10,   val:s=>s.threeStars },
+  { id:'dabble',     ic:'🧭', name:'Dilettante',    desc:'Play 5 different puzzles',     goal:5,    val:s=>s.started },
+  { id:'all20',      ic:'🗺️', name:'Generalist',    desc:'Play all 20 puzzles',          goal:20,   val:s=>s.started },
+  { id:'spec25',     ic:'📚', name:'Specialist',    desc:'Clear 25 levels in one puzzle',goal:25,   val:s=>s.maxGame },
+  { id:'complete1',  ic:'👑', name:'Completionist', desc:'Clear all 50 of one puzzle',   goal:50,   val:s=>s.maxGame },
+  { id:'streak3',    ic:'🔥', name:'Daily Devotee', desc:'3-day daily streak',           goal:3,    val:s=>s.streakBest },
+  { id:'streak7',    ic:'🌙', name:'Tide Keeper',   desc:'7-day daily streak',           goal:7,    val:s=>s.streakBest },
+  { id:'streak30',   ic:'🌕', name:'Moon Pull',     desc:'30-day daily streak',          goal:30,   val:s=>s.streakBest }
+];
+function statsSummary(prog){
+  const per = {};
+  GAMES.forEach(g => per[g.id] = { cleared:0, stars:0 });
+  let threeStars = 0;
+  Object.entries(prog).forEach(([k, v]) => {
+    const id = k.split(':')[0];
+    if (!per[id]) return;
+    per[id].cleared++;
+    per[id].stars += v.stars || 0;
+    if ((v.stars || 0) >= 3) threeStars++;
+  });
+  const vals = Object.values(per);
+  return {
+    per,
+    cleared: vals.reduce((a,b)=>a+b.cleared, 0),
+    stars:   vals.reduce((a,b)=>a+b.stars, 0),
+    started: vals.filter(p=>p.cleared).length,
+    maxGame: vals.reduce((m,p)=>Math.max(m,p.cleared), 0),
+    threeStars,
+    streakBest: Streak.best()
+  };
+}
 
 /* ---------- api ------------------------------------------------ */
 async function api(action, body = {}){
@@ -4330,6 +4507,7 @@ const Host = {
   open(gameId, level, challengeId = null){
     const mod = MODULES[gameId];
     if (!mod){ toast(byId(gameId).name + ' arrives in a later update'); return go('#/home'); }
+    Recent.push(gameId);
     this.mod = mod; this.game = byId(gameId); this.level = level;
     this.challengeId = challengeId; this.done = false; this.paused = false;
     this.elapsed = 0;
@@ -4426,7 +4604,14 @@ const Host = {
     const isPB  = cleared && Progress.record(this.game.id, this.level,
                     { resultType:this.game.result, value, stars, at:Date.now() });
 
-    this.showResult({ value, stars, isPB, prev, cleared });
+    /* clearing today's exact board keeps the daily streak alive */
+    let dailyStreak = 0;
+    if (cleared){
+      const dp = dailyPick(todayStr());
+      if (dp.gameId === this.game.id && dp.level === this.level) dailyStreak = Streak.mark(todayStr());
+    }
+
+    this.showResult({ value, stars, isPB, prev, cleared, dailyStreak });
 
     const payload = {
       gameId:this.game.id, level:this.level,
@@ -4453,7 +4638,7 @@ const Host = {
     }
   },
 
-  showResult({ value, stars, isPB, prev, cleared }){
+  showResult({ value, stars, isPB, prev, cleared, dailyStreak = 0 }){
     const g = this.game;
     const nextLv = Math.min(50, this.level + 1);
     const target = this.st.target;
@@ -4466,6 +4651,7 @@ const Host = {
         ${prev && !isPB ? ' · best ' + (g.result==='time'?fmtTime(prev.value):prev.value) : ''}
       </div>
       <div class="stars">${[1,2,3].map(i=>`<span class="${i<=stars?'':'dim'}">★</span>`).join('')}</div>
+      ${dailyStreak ? `<div class="mono" style="font-size:12px;color:var(--sand);margin:0 0 4px">🔥 daily streak · ${dailyStreak} day${dailyStreak>1?'s':''}</div>` : ''}
       <div id="r-rank" class="mono" style="font-size:12px;color:var(--mute);min-height:17px"></div>
       ${this.challengeId ? `<div class="emojibar" id="r-emoji">
         ${['🔥','🧠','😤','🐌','👏','💀'].map(e=>`<button data-e="${e}">${e}</button>`).join('')}
@@ -4648,19 +4834,33 @@ function screenAuth(mode = 'login'){
 }
 
 /* ── home ── */
+const CATEGORIES = [
+  ['logic', 'Logic'], ['path', 'Paths'], ['moves', 'Moves'], ['score', 'Arcade']
+];
 function screenHome(){
   const prog = Progress.load();
-  const total = Object.keys(prog).length;
+  const sum = statsSummary(prog);
+  const sCur = Streak.current();
   $app().innerHTML = `
   <div class="screen">
-    <div class="masthead">
-      <h1>Tide<em>pool</em></h1>
-      <p>${State.profile ? 'Back again, ' + State.profile.username + '.' : 'Playing as a guest.'}</p>
-      <div class="streak"><span>Levels cleared</span><b>${total}</b><span>/ 1000</span></div>
+    <div class="hero">
+      <div>
+        <h1>Tide<em>pool</em></h1>
+        <p class="sub">${State.profile ? 'Back again, ' + State.profile.username + '.' : 'Playing as a guest.'}</p>
+      </div>
+    </div>
+    <div class="chips">
+      <span class="chip"><span>cleared</span><b>${sum.cleared}</b><span>/ 1000</span></span>
+      <span class="chip"><span>🔥</span><b>${sCur}</b><span>day streak</span></span>
+      <span class="chip"><span>★</span><b>${sum.stars}</b></span>
     </div>
     <button class="daily" id="h-daily" aria-label="Today's puzzle"></button>
-    <div class="grid" id="h-grid"></div>
+    <div class="search"><span class="mag">⌕</span>
+      <input id="h-search" placeholder="Search puzzles" autocomplete="off" aria-label="Search puzzles"></div>
+    <div id="h-cont"></div>
+    <div id="h-body"></div>
   </div>`;
+
   const pick = dailyPick(todayStr());
   const dg = byId(pick.gameId);
   const dDone = Progress.best(pick.gameId, pick.level);
@@ -4672,21 +4872,15 @@ function screenHome(){
                : (dg.result === 'time' ? 'Fastest time takes the day.' : 'Highest score takes the day.')}</p>`;
   dEl.onclick = () => go('#/daily');
 
-  const grid = document.getElementById('h-grid');
-  GAMES.forEach(g => {
-    const mod = MODULES[g.id];
-    const cleared = Progress.cleared(g.id);
-    const next = Progress.nextLevel(g.id);
-    const el = document.createElement('button');
-    el.className = 'tile' + (mod ? '' : ' locked');
-    el.innerHTML = `
-      <canvas width="200" height="200"></canvas>
-      <div class="tname">${g.name}</div>
-      <div class="tmeta"><span class="prog">${cleared}/50</span><span>${g.result === 'time' ? 'TIME' : 'SCORE'}</span></div>`;
-    el.onclick = () => mod ? go('#/levels/' + g.id) : toast(g.name + ' arrives in a later update');
-    grid.appendChild(el);
+  const body = document.getElementById('h-body');
+  const contWrap = document.getElementById('h-cont');
+
+  function drawTile(el, g){
     const cv = el.querySelector('canvas');
-    if (mod && mod.preview) requestAnimationFrame(()=>mod.preview(cv.getContext('2d'), { level: next }, 200));
+    const mod = MODULES[g.id];
+    const next = Progress.nextLevel(g.id);
+    if (mod && mod.preview)
+      requestAnimationFrame(()=>{ try{ mod.preview(cv.getContext('2d'), { level: next }, 200); }catch(e){} });
     else {
       const c = cv.getContext('2d');
       c.fillStyle = '#131E26'; c.fillRect(0,0,200,200);
@@ -4694,7 +4888,60 @@ function screenHome(){
       const rnd = rngFor(g.id, 1);
       for (let i=0;i<64;i++) if (rnd() > .55) c.fillRect((i%8)*25+7, ((i/8)|0)*25+7, 11, 11);
     }
-  });
+  }
+  function tileHTML(g){
+    const mod = MODULES[g.id];
+    const cleared = Progress.cleared(g.id);
+    const on = Math.round((cleared / 50) * 5);
+    const pips = [0,1,2,3,4].map(i => `<i class="${i < on ? 'on' : ''}"></i>`).join('');
+    return `<button class="tile${mod ? '' : ' locked'}" data-g="${g.id}">
+      <canvas width="200" height="200"></canvas>
+      <div class="tname">${g.name}</div>
+      <div class="tmeta"><span class="prog">${cleared}/50</span><span>${g.result === 'time' ? 'TIME' : 'SCORE'}</span></div>
+      <div class="pips">${pips}</div>
+    </button>`;
+  }
+  function wire(container){
+    container.querySelectorAll('.tile').forEach(el => {
+      const g = byId(el.dataset.g);
+      drawTile(el, g);
+      el.onclick = () => MODULES[g.id] ? go('#/levels/' + g.id) : toast(g.name + ' arrives in a later update');
+    });
+  }
+  function renderCategories(){
+    body.innerHTML = CATEGORIES.map(([fam, label]) => {
+      const list = GAMES.filter(g => g.family === fam);
+      return `<div class="cathead"><span class="cn">${label}</span><span class="cl"></span><span class="cc">${list.length}</span></div>
+        <div class="grid">${list.map(tileHTML).join('')}</div>`;
+    }).join('');
+    wire(body);
+  }
+  function renderFilter(q){
+    const list = GAMES.filter(g => g.name.toLowerCase().includes(q));
+    body.innerHTML = list.length
+      ? `<div class="grid">${list.map(tileHTML).join('')}</div>`
+      : `<div class="empty">No puzzle matches “${q}”.</div>`;
+    wire(body);
+  }
+
+  const recents = Recent.list().filter(id => MODULES[id] && byId(id));
+  if (recents.length >= 2){
+    contWrap.innerHTML = `<div class="cathead"><span class="cn">Continue</span><span class="cl"></span></div>
+      <div class="cont">${recents.slice(0, 6).map(id => {
+        const g = byId(id), nx = Progress.nextLevel(id), cl = Progress.cleared(id);
+        return `<button class="rc" data-g="${id}"><div class="rn">${g.name}</div>
+          <div class="rm">${cl}/50 cleared</div><div class="rg">Level ${nx} ›</div></button>`;
+      }).join('')}</div>`;
+    contWrap.querySelectorAll('.rc').forEach(el => el.onclick = () => go('#/levels/' + el.dataset.g));
+  }
+
+  renderCategories();
+  const search = document.getElementById('h-search');
+  search.oninput = () => {
+    const q = search.value.trim().toLowerCase();
+    if (q){ contWrap.style.display = 'none'; renderFilter(q); }
+    else  { contWrap.style.display = ''; renderCategories(); }
+  };
   setTab('play');
 }
 
@@ -5256,6 +5503,8 @@ async function screenYou(){
     const { per, cleared, stars, started } = stats();
     const t = tierOf(xp);
     const best = GAMES.slice().sort((a,b) => per[b.id].stars - per[a.id].stars)[0];
+    const asum = statsSummary(local);
+    const got  = ACHIEVEMENTS.filter(a => a.val(asum) >= a.goal).length;
     $app().innerHTML = `
       <div class="screen">
         <div class="topbar">
@@ -5275,6 +5524,8 @@ async function screenYou(){
           <div><b class="mono">${stars}</b><span>stars earned</span></div>
           <div><b class="mono">${started}/20</b><span>puzzles played</span></div>
           <div><b class="mono">${cleared ? Math.round((cleared/1000)*100) : 0}%</b><span>of all 1000</span></div>
+          <div><b class="mono">${Streak.current()}</b><span>day streak</span></div>
+          <div><b class="mono">${Streak.best()}</b><span>best streak</span></div>
         </div>
 
         ${cleared ? `<div class="eyebrow" style="margin:24px 0 10px">strongest · ${best.name}</div>` : ''}
@@ -5287,6 +5538,27 @@ async function screenYou(){
             <div class="bar"><i style="width:${(p.cleared/50)*100}%"></i></div>
           </div>`;
         }).join('')}</div>
+
+        <div class="sect"><div class="eyebrow">achievements <span class="achcount">${got}/${ACHIEVEMENTS.length}</span></div></div>
+        <div class="ach-grid">${ACHIEVEMENTS.map(a => {
+          const v = a.val(asum), done = v >= a.goal;
+          return `<div class="ach ${done ? 'got' : 'locked'}">
+            <div class="ic">${a.ic}</div>
+            <div><div class="an">${a.name}</div><div class="ad">${a.desc}</div>
+            ${done ? '' : `<div class="prog">${Math.min(v, a.goal)} / ${a.goal}</div>`}</div>
+          </div>`;
+        }).join('')}</div>
+
+        <div class="sect"><div class="eyebrow">appearance</div></div>
+        <div class="seg" id="y-theme">
+          <button data-m="dark" class="${Theme.mode !== 'light' ? 'on' : ''}">Dark</button>
+          <button data-m="light" class="${Theme.mode === 'light' ? 'on' : ''}">Light</button>
+        </div>
+        <div class="swatches" id="y-accent">
+          ${Object.entries(ACCENTS).map(([k, hex]) =>
+            `<button class="swatch ${Theme.accent === k ? 'on' : ''}" data-a="${k}"
+               style="background:${hex}" aria-label="${k} accent"></button>`).join('')}
+        </div>
 
         ${Outbox.count() ? `<div class="item urgent" style="margin-top:22px">
           <div class="av">↑</div>
@@ -5309,6 +5581,10 @@ async function screenYou(){
       screenYou();
     };
     document.querySelectorAll('.pbar').forEach(el => el.onclick = () => go('#/levels/' + el.dataset.g));
+    document.querySelectorAll('#y-theme button').forEach(b =>
+      b.onclick = () => { Theme.setMode(b.dataset.m); paint(xp); });
+    document.querySelectorAll('#y-accent .swatch').forEach(b =>
+      b.onclick = () => { Theme.setAccent(b.dataset.a); paint(xp); });
     const out = document.getElementById('y-out');
     if (out) out.onclick = async () => { await sb.auth.signOut(); State.user = null; State.profile = null; screenAuth(); };
     const inb = document.getElementById('y-in');
