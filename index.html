@@ -589,6 +589,26 @@ const Progress = {
     if (better) { p[k] = entry; this.save(p); }
     return better;
   },
+  /* fold the account's server-side scores into the local store so every
+     screen (home chips included), not just the You tab, reflects them —
+     e.g. after signing in on a fresh device or clearing history */
+  mergeServer(scores){
+    if (!scores || !scores.length) return 0;
+    const p = this.load();
+    let changed = 0;
+    for (const s of scores){
+      const k = s.game_id + ':' + s.level;
+      const rt = s.result_type, prev = p[k];
+      if (!prev){ p[k] = { value:s.value, stars:s.stars, resultType:rt }; changed++; continue; }
+      const value = rt === 'time' ? Math.min(s.value, prev.value) : Math.max(s.value, prev.value);
+      const stars = Math.max(s.stars || 0, prev.stars || 0);
+      if (value !== prev.value || stars !== (prev.stars || 0)){
+        p[k] = { value, stars, resultType:rt }; changed++;
+      }
+    }
+    if (changed) this.save(p);
+    return changed;
+  },
   cleared(gameId){
     const p = this.load(); let n = 0;
     for (let l=1; l<=50; l++) if (p[gameId+':'+l]) n++;
@@ -5598,9 +5618,8 @@ async function screenYou(){
     try{
       const { profile, scores = [] } = await api('profile');
       State.profile = profile;
-      scores.forEach(s => {
-        local[s.game_id + ':' + s.level] = { value:s.value, stars:s.stars, resultType:s.result_type };
-      });
+      Progress.mergeServer(scores);              // persist, so home agrees with this screen
+      Object.assign(local, Progress.load());
       paint((profile && profile.xp) || 0);
     }catch(e){}
   }
@@ -5665,6 +5684,7 @@ async function boot(){
         const r = await api('profile');
         State.profile = r.profile;
         State.unread = r.unread || 0;
+        Progress.mergeServer(r.scores || []);   // so home, not just You, shows account stats
       }catch(e){}
       watchNotifications();
       Outbox.flush().catch(()=>{});
